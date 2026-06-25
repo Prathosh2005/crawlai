@@ -25,6 +25,7 @@ public class WebCrawlerService {
     public RecursiveCrawlResult crawl(String startingUrl) {
         Set<String> visitedUrls = new HashSet<>();
         List<CrawledPage> crawledPages = new ArrayList<>();
+        int[] stats = new int[2]; // stats[0] = totalLinks, stats[1] = totalText
         
         String baseDomain = getDomain(startingUrl);
         
@@ -32,24 +33,17 @@ public class WebCrawlerService {
             throw new RuntimeException("Invalid starting URL: " + startingUrl);
         }
 
-        crawlRecursive(startingUrl, baseDomain, 0, visitedUrls, crawledPages);
-
-        int totalLinksDiscovered = 0;
-        int totalTextLength = 0;
-        for (CrawledPage page : crawledPages) {
-            totalLinksDiscovered += page.getLinks().size();
-            totalTextLength += page.getText().length();
-        }
+        crawlRecursive(startingUrl, baseDomain, 0, visitedUrls, crawledPages, stats);
 
         return RecursiveCrawlResult.builder()
                 .pagesCrawled(crawledPages.size())
-                .totalLinksDiscovered(totalLinksDiscovered)
-                .totalTextLength(totalTextLength)
+                .totalLinksDiscovered(stats[0])
+                .totalTextLength(stats[1])
                 .crawledPages(crawledPages)
                 .build();
     }
 
-    private void crawlRecursive(String url, String baseDomain, int depth, Set<String> visitedUrls, List<CrawledPage> crawledPages) {
+    private void crawlRecursive(String url, String baseDomain, int depth, Set<String> visitedUrls, List<CrawledPage> crawledPages, int[] stats) {
         if (depth > MAX_DEPTH || crawledPages.size() >= MAX_PAGES || visitedUrls.contains(url)) {
             return;
         }
@@ -76,18 +70,20 @@ public class WebCrawlerService {
                     .filter(link -> !link.isEmpty())
                     .collect(Collectors.toList());
 
+            stats[0] += extractedLinks.size();
+            stats[1] += text.length();
+
             CrawledPage page = CrawledPage.builder()
                     .url(url)
                     .title(title)
                     .text(text)
-                    .links(extractedLinks)
                     .build();
 
             crawledPages.add(page);
 
             for (String link : extractedLinks) {
                 String cleanLink = stripFragment(link);
-                crawlRecursive(cleanLink, baseDomain, depth + 1, visitedUrls, crawledPages);
+                crawlRecursive(cleanLink, baseDomain, depth + 1, visitedUrls, crawledPages, stats);
             }
 
         } catch (IOException e) {
