@@ -1,7 +1,7 @@
-<<<<<<< HEAD
+
 # crawliq
 CrawlIQ - A RAG-Powered Website Intelligence Assistant that recursively crawls websites and answers questions using Retrieval-Augmented Generation.
-=======
+
 # CrawlIQ
 
 ## Project Overview
@@ -42,4 +42,4 @@ CrawlIQ solves this by combining web crawling with Retrieval-Augmented Generatio
 
 ## Setup Instructions
 *(Placeholder: Setup instructions will be provided as development progresses)*
->>>>>>> master
+

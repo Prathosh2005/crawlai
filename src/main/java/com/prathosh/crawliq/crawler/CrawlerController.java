@@ -16,8 +16,8 @@ public class CrawlerController {
     private final WebCrawlerService webCrawlerService;
 
     @PostMapping
-    public ResponseEntity<CrawlResult> crawl(@Valid @RequestBody CrawlRequest request) {
-        CrawlResult result = webCrawlerService.crawl(request.getUrl());
+    public ResponseEntity<RecursiveCrawlResult> crawl(@Valid @RequestBody CrawlRequest request) {
+        RecursiveCrawlResult result = webCrawlerService.crawl(request.getUrl());
         return ResponseEntity.ok(result);
     }
 }
