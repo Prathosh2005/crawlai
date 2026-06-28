@@ -1,45 +1,70 @@
-
-# crawliq
-CrawlIQ - A RAG-Powered Website Intelligence Assistant that recursively crawls websites and answers questions using Retrieval-Augmented Generation.
-
 # CrawlIQ
 
-## Project Overview
-CrawlIQ is a RAG-powered website intelligence assistant built for the ClaySys AI Hackathon. It enables users to extract meaningful insights and answers from websites by leveraging intelligent web crawling, advanced document processing, and the power of Gemini's LLM.
+## Overview
 
-## Problem Statement
-Traditional keyword-based search on websites often fails to provide direct, context-aware answers to user queries. Users waste time sifting through multiple pages to find the exact information they need.
+CrawlIQ is a Retrieval-Augmented Generation (RAG) chatbot that can crawl any website, convert its content into embeddings using Google's Gemini Embedding API, perform semantic search using cosine similarity, and answer user questions grounded in the crawled website.
 
-## Proposed Solution
-CrawlIQ solves this by combining web crawling with Retrieval-Augmented Generation (RAG). By scraping website content, generating vector embeddings, and utilizing the Gemini LLM, CrawlIQ provides accurate, context-aware, and natural language responses directly related to the website's content.
+## Features
 
-## High-Level Architecture
-- **Framework**: Spring Boot
-- **Web Crawler**: Custom crawler to extract text from target URLs
-- **Processing**: Content chunking and vector embeddings generation
-- **Vector Database**: For storing and retrieving embeddings
-- **LLM**: Gemini for generating intelligent responses
-- **Flow**: User -> Spring Boot -> Web Crawler -> Chunking -> Embeddings -> Vector Database -> Gemini -> Response
+* Recursive website crawling
+* HTML text extraction
+* Intelligent text chunking
+* Gemini Embedding API integration
+* In-memory vector database
+* Cosine similarity semantic search
+* RAG-based answer generation
+* Simple web interface
 
-## Technology Stack
-- Java 21 / Spring Boot 3.x
-- Web Crawling Library
-- Vector Database
-- Google Gemini API
+## Tech Stack
 
-## Planned Features
-- URL-based website crawling
-- Intelligent text chunking and vectorization
-- Natural language query interface
-- Source citation for generated answers
+* Java 21
+* Spring Boot
+* Maven
+* Jsoup
+* Gemini API
+* HTML
+* CSS
+* JavaScript
 
-## Development Roadmap
-- **Phase 1**: Project Setup & Architecture Design (Current)
-- **Phase 2**: Web Crawler Implementation & Content Chunking
-- **Phase 3**: Vector Database Integration & Embeddings
-- **Phase 4**: Gemini API Integration & RAG Pipeline
-- **Phase 5**: UI/UX Development & Polish
+## Project Architecture
 
-## Setup Instructions
-*(Placeholder: Setup instructions will be provided as development progresses)*
+User URL
+→ Recursive Web Crawler
+→ Text Extraction
+→ Chunking
+→ Gemini Embeddings
+→ In-Memory Vector Store
+→ Semantic Search
+→ Gemini Answer Generation
 
+## Setup
+
+1. Clone the repository.
+2. Create a `.env` file containing your Gemini API key.
+3. Run the Spring Boot application.
+4. Open `http://localhost:8080`.
+
+## API Endpoints
+
+POST `/api/embed`
+
+Indexes a website.
+
+POST `/api/search`
+
+Performs semantic search.
+
+POST `/api/chat`
+
+Generates answers using Retrieval-Augmented Generation.
+
+## Future Improvements
+
+* Persistent vector database
+* Multi-user support
+* Streaming AI responses
+* PDF document ingestion
+
+## Author
+
+Prathosh Thangaraj
