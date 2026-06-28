@@ -9,4 +9,5 @@ public class EmbeddingResult {
     private String chunkId;
     private String sourceUrl;
     private int vectorDimension;
+    private float[] vector;
 }

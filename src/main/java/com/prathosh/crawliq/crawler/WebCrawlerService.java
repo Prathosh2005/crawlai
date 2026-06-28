@@ -5,6 +5,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.io.IOException;
 import java.net.URI;
@@ -20,7 +21,9 @@ import java.util.stream.Collectors;
 public class WebCrawlerService {
 
     private static final int MAX_DEPTH = 2;
-    private static final int MAX_PAGES = 20;
+
+    @Value("${crawler.max-pages:5}")
+    private int maxPages;
 
     public RecursiveCrawlResult crawl(String startingUrl) {
         Set<String> visitedUrls = new HashSet<>();
@@ -35,6 +38,13 @@ public class WebCrawlerService {
 
         crawlRecursive(startingUrl, baseDomain, 0, visitedUrls, crawledPages, stats);
 
+        if (crawledPages.size() >= maxPages) {
+            log.info("==================================");
+            log.info("Crawl Limit Reached");
+            log.info("Pages Crawled: {} / {}", crawledPages.size(), maxPages);
+            log.info("==================================");
+        }
+
         return RecursiveCrawlResult.builder()
                 .pagesCrawled(crawledPages.size())
                 .totalLinksDiscovered(stats[0])
@@ -44,7 +54,7 @@ public class WebCrawlerService {
     }
 
     private void crawlRecursive(String url, String baseDomain, int depth, Set<String> visitedUrls, List<CrawledPage> crawledPages, int[] stats) {
-        if (depth > MAX_DEPTH || crawledPages.size() >= MAX_PAGES || visitedUrls.contains(url)) {
+        if (depth > MAX_DEPTH || crawledPages.size() >= maxPages || visitedUrls.contains(url)) {
             return;
         }
 
@@ -80,6 +90,10 @@ public class WebCrawlerService {
                     .build();
 
             crawledPages.add(page);
+
+            if (crawledPages.size() >= maxPages) {
+                return;
+            }
 
             for (String link : extractedLinks) {
                 String cleanLink = stripFragment(link);

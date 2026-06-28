@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrawlIQ - RAG-Powered Website Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <header>
+            <h1>CrawlIQ</h1>
+            <h2>RAG-Powered Website Chatbot</h2>
+        </header>
+
+        <section class="section">
+            <div class="input-group">
+                <label for="urlInput">Website URL</label>
+                <input type="url" id="urlInput" placeholder="https://spring.io">
+                <button id="crawlBtn">Crawl Website</button>
+            </div>
+            <div id="crawlMessage" class="message hidden"></div>
+        </section>
+
+        <section class="section">
+            <div class="input-group">
+                <label for="questionInput">Question</label>
+                <input type="text" id="questionInput" placeholder="What is Spring Boot?">
+                <button id="askBtn">Ask AI</button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="section hidden">
+            <h3>Answer</h3>
+            <div id="answerText"></div>
+            
+            <h3>Sources</h3>
+            <ul id="sourcesList"></ul>
+        </section>
+        
+        <div id="globalError" class="error-message hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
